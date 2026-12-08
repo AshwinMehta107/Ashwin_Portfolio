@@ -6,7 +6,7 @@ html {
 }
 body {
   margin: 0;
-  background: #0b0d12;
+  background: radial-gradient(ellipse at 80% 5%, #202b1b 0, transparent 35%), #0b0d12;
   color: #f1f1ed;
   font:
     16px/1.6 Arial,
@@ -43,6 +43,11 @@ nav {
   color: #c2c5c7;
   font-size: 14px;
 }
+.links a, .button, .card { transition: color .2s, border-color .2s, background .2s, transform .2s; }
+.links a:hover, .card a:hover { color: #c3f36b; }
+a:focus-visible { outline: 2px solid #c3f36b; outline-offset: 5px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 26px; color: #aeb4bb; font-size: 13px; }
+.hero-meta span::before { content: '●'; color: #c3f36b; margin-right: 8px; font-size: 9px; }
 .hero {
   padding: 120px 0 95px;
   display: grid;
@@ -88,6 +93,8 @@ nav {
   border-color: #c3f36b;
   color: #10130b;
 }
+.button:hover { border-color: #c3f36b; transform: translateY(-2px); }
+.button.primary:hover { background: #d5ff88; color: #10130b; }
 .visual {
   border: 1px solid #30363d;
   background: #12161c;
@@ -157,13 +164,15 @@ section {
 }
 .card {
   padding: 28px;
-  background: #14181e;
+  background: linear-gradient(145deg, #1b211f, #12161c 70%);
   border: 1px solid #2d333b;
   border-radius: 9px;
   min-height: 240px;
   display: flex;
   flex-direction: column;
 }
+.card:hover { border-color: #718f51; transform: translateY(-4px); }
+.card a::after { content: ' ↗'; color: #c3f36b; }
 .card .tag {
   color: #c3f36b;
   font-size: 12px;
@@ -221,7 +230,11 @@ section {
 }
 .contact {
   text-align: center;
-  padding: 120px 0;
+  padding: 90px 24px;
+  margin: 70px 0;
+  border: 1px solid #34402e;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top, #263821, #14191a 65%);
 }
 .contact p {
   margin: 15px auto;
@@ -327,10 +340,8 @@ footer {
   }
 }
 @media (max-width: 480px) {
-  .links a:nth-child(2),
-  .links a:nth-child(3) {
-    display: none;
-  }
+  nav { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .links { width: 100%; justify-content: space-between; gap: 8px; font-size: 13px; }
   .wrap {
     padding: 0 20px;
   }
@@ -343,4 +354,8 @@ footer {
   .about {
     gap: 30px;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
