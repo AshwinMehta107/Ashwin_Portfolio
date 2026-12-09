@@ -9,6 +9,14 @@
       content="Portfolio of Ashwin Mehta, MERN Stack Developer based in Indore."
     />
     <link rel="stylesheet" href="css/style.css" />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch (error) {
+        /* The default theme still works without storage. */
+      }
+    </script>
   </head>
   <body>
     <div class="wrap">
@@ -40,6 +48,9 @@
             >LeetCode</a
           >
         </div>
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          ☀ Light mode
+        </button>
       </nav>
       <main>
         <div class="hero" id="home">
@@ -271,5 +282,25 @@
         <span>© 2026 Ashwin Mehta</span><span>Made with care in Indore.</span>
       </footer>
     </div>
+    <script>
+      const themeButton = document.querySelector(".theme-toggle");
+      function updateThemeButton() {
+        const light = document.documentElement.dataset.theme === "light";
+        themeButton.textContent = light ? "☾ Dark mode" : "☀ Light mode";
+        themeButton.setAttribute("aria-pressed", String(light));
+      }
+      updateThemeButton();
+      themeButton.addEventListener("click", () => {
+        const theme =
+          document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        try {
+          localStorage.setItem("portfolio-theme", theme);
+        } catch (error) {
+          /* Theme still changes for this visit. */
+        }
+        updateThemeButton();
+      });
+    </script>
   </body>
 </html>

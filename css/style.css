@@ -46,6 +46,9 @@ nav {
 .links a, .button, .card { transition: color .2s, border-color .2s, background .2s, transform .2s; }
 .links a:hover, .card a:hover { color: #c3f36b; }
 a:focus-visible { outline: 2px solid #c3f36b; outline-offset: 5px; }
+.theme-toggle { background: transparent; color: inherit; border: 1px solid #59615c; border-radius: 6px; padding: 8px 10px; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.theme-toggle:focus-visible { outline: 2px solid #a4ce58; outline-offset: 4px; }
+nav { gap: 18px; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 26px; color: #aeb4bb; font-size: 13px; }
 .hero-meta span::before { content: '●'; color: #c3f36b; margin-right: 8px; font-size: 9px; }
 .hero {
@@ -305,6 +308,7 @@ footer {
   display: none;
 }
 @media (max-width: 750px) {
+  nav { flex-wrap: wrap; }
   .links {
     gap: 15px;
   }
@@ -341,7 +345,7 @@ footer {
 }
 @media (max-width: 480px) {
   nav { align-items: flex-start; flex-direction: column; gap: 14px; }
-  .links { width: 100%; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .links { width: 100%; justify-content: space-between; gap: 8px; font-size: 13px; flex-wrap: wrap; }
   .wrap {
     padding: 0 20px;
   }
@@ -355,6 +359,16 @@ footer {
     gap: 30px;
   }
 }
+html[data-theme="light"] body { background: radial-gradient(ellipse at 80% 5%, #e1f0d2 0, transparent 35%), #f7f9f5; color: #19241d; }
+html[data-theme="light"] nav, html[data-theme="light"] .strip, html[data-theme="light"] section { border-color: #d4ded3; }
+html[data-theme="light"] .logo span, html[data-theme="light"] .accent, html[data-theme="light"] .eyebrow, html[data-theme="light"] .card .tag, html[data-theme="light"] .code strong, html[data-theme="light"] .contact-note a, html[data-theme="light"] .card a::after { color: #426b1e; }
+html[data-theme="light"] .links, html[data-theme="light"] .hero-meta, html[data-theme="light"] .hero p, html[data-theme="light"] .muted, html[data-theme="light"] .code, html[data-theme="light"] .strip, html[data-theme="light"] .section-head p, html[data-theme="light"] .card p, html[data-theme="light"] .contact p, html[data-theme="light"] footer { color: #4d5e53; }
+html[data-theme="light"] .strip strong { color: #19241d; }
+html[data-theme="light"] .visual, html[data-theme="light"] .card { background: #fff; border-color: #d4ded3; box-shadow: 0 12px 35px #243b1d12; }
+html[data-theme="light"] .visual .top, html[data-theme="light"] .experience { border-color: #d4ded3; }
+html[data-theme="light"] .chip, html[data-theme="light"] .button:not(.primary) { color: #24372a; border-color: #aabca9; }
+html[data-theme="light"] .contact { background: radial-gradient(ellipse at top, #e2f2d5, #f4f8f1 65%); border-color: #c8dbc2; }
+html[data-theme="light"] .links a:hover, html[data-theme="light"] .card a:hover { color: #426b1e; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
